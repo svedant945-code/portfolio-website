@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Alex Rivera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="index.html">Alex Rivera</a>
+        <div class="nav-links">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a class="admin-button secondary-link" href="index.html">View Site</a>
+          <a class="admin-button" href="admin.html">Admin Access</a>
+          <button
+            id="themeToggle"
+            class="icon-button"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section class="container">
+        <div class="page-card">
+          <div class="admin-toolbar">
+            <div>
+              <p class="eyebrow">Portfolio Dashboard</p>
+              <h1>Manage your featured projects</h1>
+            </div>
+            <div class="admin-toolbar-actions">
+              <a class="button secondary" href="index.html">View Site Home</a>
+              <a class="button secondary" href="admin.html">Back to Admin</a>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="overview-card">
+              <p class="eyebrow">Portfolio Status</p>
+              <h3>Everything is ready to share</h3>
+              <p>Your portfolio homepage and project showcase are active.</p>
+            </article>
+            <article class="overview-card">
+              <p class="eyebrow">Projects</p>
+              <h3 id="projectCount">0</h3>
+              <p>Projects currently displayed on the site.</p>
+            </article>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-header">
+              <h3>Live Project Preview</h3>
+              <p>See how your projects will appear on the public portfolio.</p>
+            </div>
+            <div id="previewGrid" class="preview-grid"></div>
+          </div>
+
+          <form id="projectForm" class="admin-form">
+            <input type="hidden" id="projectId" />
+            <label>
+              Title
+              <input id="projectTitle" type="text" required />
+            </label>
+            <label>
+              Description
+              <textarea id="projectDescription" rows="3" required></textarea>
+            </label>
+            <label>
+              Image URL
+              <input id="projectImage" type="url" required />
+            </label>
+            <div class="form-actions">
+              <button class="button primary" type="submit">Save Project</button>
+              <button class="button secondary" type="button" id="resetForm">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <div id="adminProjectList" class="admin-project-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

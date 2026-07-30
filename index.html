@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A modern, responsive portfolio website with project highlights, about information, and contact details."
+    />
+    <title>Alex Rivera | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#home">Alex Rivera</a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a class="admin-button secondary-link" href="index.html#home"
+            >View Site Home</a
+          >
+          <button
+            id="themeToggle"
+            class="icon-button"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+          <a class="admin-button" href="admin.html">Admin Access</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="home" class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Frontend Developer & UI Designer</p>
+            <h1>
+              Building thoughtful digital experiences with clarity and speed.
+            </h1>
+            <p class="lead">
+              I craft elegant websites and product interfaces that are
+              responsive, accessible, and designed to help brands stand out.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">View Projects</a>
+              <a class="button secondary" href="#contact">Let’s Talk</a>
+            </div>
+          </div>
+          <div class="hero-card" aria-label="Professional profile summary">
+            <div class="hero-badge">Available for freelance work</div>
+            <h2>Focused on impact</h2>
+            <p>
+              From concept to launch, I combine strategy, design thinking, and
+              clean code to create modern interfaces that feel effortless.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">About Me</p>
+            <h2>Designing with purpose and developing with care.</h2>
+            <p>
+              I’m a developer who enjoys building polished products from layout
+              to interaction. My work blends aesthetics, accessibility, and
+              performance for user-first experiences.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>What I bring</h3>
+            <ul>
+              <li>Responsive, mobile-first web design</li>
+              <li>Accessible semantic HTML and thoughtful UX</li>
+              <li>Fast-loading interfaces with clean JavaScript</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Featured Work</p>
+            <h2>Selected projects that reflect my craft.</h2>
+          </div>
+          <div id="projectsGrid" class="project-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container contact-grid">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let’s turn ideas into polished experiences.</h2>
+            <p>
+              Whether you need a portfolio, landing page, or a full website, I’m
+              ready to help you build something memorable.
+            </p>
+            <a class="button primary" href="mailto:alex@example.com"
+              >Email Me</a
+            >
+          </div>
+          <div class="contact-card">
+            <h3>Visit</h3>
+            <p>123 Creative Avenue, London, UK</p>
+            <iframe
+              title="Google Map location"
+              src="https://www.google.com/maps?q=London%20UK&output=embed"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
