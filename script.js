@@ -1,12 +1,14 @@
 const STORAGE_KEY = "portfolio-projects";
 const THEME_KEY = "portfolio-theme";
 const ADMIN_SESSION_KEY = "portfolio-admin-session";
+const DEMO_ADMIN_PASSWORD = "admin123";
 const ANALYTICS_ENABLED = true;
 const analyticsToken = "portfolio-mini-project-analytics";
 
 const projectsGrid = document.getElementById("projectsGrid");
 const themeToggle = document.getElementById("themeToggle");
 const adminLoginForm = document.getElementById("adminLoginForm");
+const adminPasswordInput = document.getElementById("adminPassword");
 const adminMessage = document.getElementById("adminMessage");
 const projectForm = document.getElementById("projectForm");
 const projectIdInput = document.getElementById("projectId");
@@ -210,8 +212,16 @@ function showAuthMessage(message, isError = false) {
 
 function authenticateAdmin(event) {
   if (event) event.preventDefault();
+
+  const password = adminPasswordInput?.value.trim() || "";
+  if (password !== DEMO_ADMIN_PASSWORD) {
+    showAuthMessage("Incorrect password. Use admin123 for the demo.", true);
+    adminPasswordInput?.focus();
+    return;
+  }
+
   sessionStorage.setItem(ADMIN_SESSION_KEY, "active");
-  showAuthMessage("Demo access granted.");
+  showAuthMessage("Access granted.");
   window.location.href = "dashboard.html";
 }
 
