@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Admin access portal for Alex Rivera portfolio website - manage projects and settings"
+    />
+    <meta name="keywords" content="admin, dashboard, portfolio management, project settings" />
     <title>Admin Access | Alex Rivera</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAGXRFWHRTb2Z0d2FyZQBwb2xuczpwYWNpZmljeyJta2JLZ3YiOiIwNPUzNSIsImdvbGQiOiJwb2xuczpwYWNpZmljPSJodHRwOi8vyxvYXBwL3NjZW5lbC8xL3N2ZyJ9J2wg/+BSrCe7rAAAAABJRU5ErkJggg==" type="image/png" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -63,10 +69,27 @@
           </form>
 
           <div class="page-links">
-            <a class="button secondary" href="dashboard.html"
-              >Go to dashboard</a
-            >
-            <a class="button secondary" href="index.html">Back to portfolio</a>
+            <a class="button secondary" href="dashboard.html">Open Dashboard</a>
+            <a class="button secondary" href="index.html">View Site</a>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-inner">
+              <h3>Quick Tools</h3>
+              <div class="overview-grid">
+                <article class="overview-card">
+                  <p class="eyebrow">Export</p>
+                  <p>Download your projects as JSON</p>
+                  <button class="button secondary" style="width:100%;margin-top:0.8rem;" id="exportBtn">Export</button>
+                </article>
+                <article class="overview-card">
+                  <p class="eyebrow">Import</p>
+                  <p>Upload JSON to restore projects</p>
+                  <button class="button secondary" style="width:100%;margin-top:0.8rem;" id="importBtn">Import</button>
+                  <input type="file" accept=".json" style="display:none;" id="fileInput" />
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>

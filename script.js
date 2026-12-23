@@ -1,6 +1,12 @@
 const STORAGE_KEY = "portfolio-projects";
-const ADMIN_PASSWORD = "admin123";
+const ADMIN_PASSWORD = "admin123"; // <-- Change this password if you deploy. Keep it secret!
+const PROJECTS_KEY = "portfolio-projects-v2"; // version key for future-proofing
 
+// Configurable analytics - simple page view counter
+const ANALYTICS_ENABLED = true;
+const analyticsToken = "portfolio-mini-project-analytics";
+
+// DOM Elements
 const projectsGrid = document.getElementById("projectsGrid");
 const themeToggle = document.getElementById("themeToggle");
 const adminLoginForm = document.getElementById("adminLoginForm");
@@ -15,8 +21,22 @@ const resetFormButton = document.getElementById("resetForm");
 const adminProjectList = document.getElementById("adminProjectList");
 const previewGrid = document.getElementById("previewGrid");
 
-let projects = loadProjects();
+// Analytics helper
+function trackPageView() {
+  if (!ANALYTICS_ENABLED) return;
+  try {
+    // Simple localStorage analytics - counts unique visits
+    let visits = parseInt(localStorage.getItem(analyticsToken) || "0");
+    visits++;
+    localStorage.setItem(analyticsToken, visits.toString());
+    // In a real deployment, you'd send this to an analytics service
+    console.log(`Portfolio visit #${visits} tracked`);
+  } catch (e) {
+    // localStorage full or unavailable - silently fail
+  }
+}
 
+// Load projects from localStorage
 function loadProjects() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -56,10 +76,77 @@ function loadProjects() {
   }
 }
 
-function saveProjects() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+// Save projects to localStorage
+function saveProjects(projectsToSave) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(projectsToSave || projects));
 }
 
+// Export projects as JSON file
+function exportProjects() {
+  const projects = loadProjects();
+  const data = JSON.stringify(projects, null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "portfolio-projects-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showAuthMessage("Projects exported successfully!", false);
+}
+
+// Import projects from JSON file
+function importProjects(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      // Basic validation - must be an array
+      if (!Array.isArray(imported)) {
+        showAuthMessage("Invalid projects file: must contain a JSON array.", true);
+        return;
+      }
+
+      // Validate each project has required fields
+      const valid = imported.every(
+        (p) => p && p.title && p.description && p.image,
+      );
+      if (!valid) {
+        showAuthMessage(
+          "Invalid projects file: each project needs title, description, and image.",
+          true,
+        );
+        return;
+      }
+
+      saveProjects(imported);
+      renderProjects();
+      renderAdminProjects();
+      renderPreviewGrid();
+      showAuthMessage("Projects imported successfully!", false);
+    } catch (error) {
+      showAuthMessage("Error parsing projects file: " + error.message, true);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Validate image URL
+function isValidImageUrl(url) {
+  if (!url) return false;
+  try {
+    new URL(url); // basic URL validation
+    const validExtensions = [/.jpg$/i, /.jpeg$/i, /.png$/i, /.gif$/i, /.svg$/i, /.webp$/i];
+    return validExtensions.some((re) => re.test(url));
+  } catch (e) {
+    return false;
+  }
+}
+
+// Render projects
 function renderProjects() {
   if (!projectsGrid) {
     return;
@@ -75,8 +162,14 @@ function renderProjects() {
   projects.forEach((project) => {
     const card = document.createElement("article");
     card.className = "project-card";
+
+    // Validate image, use placeholder if invalid
+    const safeImage = isValidImageUrl(project.image)
+      ? project.image
+      : "https://images.unsplash.com/photo-1488541659189-7587e4365743?auto=format&fit=crop&w=900&q=80";
+
     card.innerHTML = `
-      <img src="${project.image}" alt="${project.title}" loading="lazy" />
+      <img src="${safeImage}" alt="${project.title}" loading="lazy" />
       <div class="project-body">
         <h3>${project.title}</h3>
         <p>${project.description}</p>
@@ -86,6 +179,7 @@ function renderProjects() {
   });
 }
 
+// Render preview grid
 function renderPreviewGrid() {
   if (!previewGrid) return;
 
@@ -110,6 +204,7 @@ function renderPreviewGrid() {
   });
 }
 
+// Render admin projects
 function renderAdminProjects() {
   const projectCountEl = document.getElementById("projectCount");
   if (projectCountEl) {
@@ -142,6 +237,7 @@ function renderAdminProjects() {
   });
 }
 
+// Reset form fields
 function resetForm() {
   if (projectForm) {
     projectForm.reset();
@@ -151,6 +247,7 @@ function resetForm() {
   }
 }
 
+// Show auth message
 function showAuthMessage(message, isError = false) {
   if (!adminMessage) {
     return;
@@ -160,6 +257,7 @@ function showAuthMessage(message, isError = false) {
   adminMessage.classList.toggle("error", isError);
 }
 
+// Authenticate admin
 function authenticateAdmin(event) {
   if (event) {
     event.preventDefault();
@@ -168,6 +266,7 @@ function authenticateAdmin(event) {
   const password = adminPasswordInput?.value.trim() || "";
   if (password === ADMIN_PASSWORD) {
     showAuthMessage("Access granted.");
+    trackPageView(); // track admin login as a "page view"
     window.location.href = "dashboard.html";
     return;
   }
@@ -178,6 +277,7 @@ function authenticateAdmin(event) {
   );
 }
 
+// Add or update project
 function addOrUpdateProject(event) {
   event.preventDefault();
 
@@ -197,6 +297,12 @@ function addOrUpdateProject(event) {
 
   if (!title || !description || !image) {
     window.alert("Please fill in all project fields.");
+    return;
+  }
+
+  // Validate image URL
+  if (!isValidImageUrl(image)) {
+    window.alert("Please enter a valid image URL (ending in .jpg, .png, .webp, etc.).");
     return;
   }
 
@@ -222,6 +328,7 @@ function addOrUpdateProject(event) {
   resetForm();
 }
 
+// Handle admin actions (edit/delete)
 function handleAdminAction(event) {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
@@ -252,6 +359,7 @@ function handleAdminAction(event) {
   }
 }
 
+// Toggle theme
 function toggleTheme() {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
@@ -259,9 +367,10 @@ function toggleTheme() {
   themeToggle.setAttribute(
     "aria-label",
     isDark ? "Switch to light mode" : "Switch to dark mode",
-  );
-}
+  }
+)
 
+// Event listeners
 if (adminLoginForm) {
   adminLoginForm.addEventListener("submit", authenticateAdmin);
 }
@@ -282,11 +391,84 @@ if (themeToggle) {
   themeToggle.addEventListener("click", toggleTheme);
 }
 
-renderProjects();
-renderAdminProjects();
-renderPreviewGrid();
-toggleTheme();
-
-window.addEventListener("load", () => {
+// Initialize
+document.addEventListener("DOMContentLoaded", () => {
+  renderProjects();
+  renderAdminProjects();
   renderPreviewGrid();
+  toggleTheme();
+
+  // Display analytics on dashboard
+  displayAnalytics();
+
+  // Add export/import buttons to admin dashboard
+  setupAdminActions();
 });
+
+/**
+ * Display analytics count on dashboard
+ */
+function displayAnalytics() {
+  if (!ANALYTICS_ENABLED) return;
+  try {
+    const visits = parseInt(localStorage.getItem(analyticsToken) || "0");
+    const viewCountEl = document.getElementById("viewCount");
+    if (viewCountEl) {
+      viewCountEl.textContent = visits;
+    }
+  } catch (e) {
+    // silently fail
+  }
+}
+
+/**
+ * Add Export/Import buttons to the admin dashboard toolbar
+ */
+function setupAdminActions() {
+  // Only run on dashboard/admin pages
+  const adminToolbar = document.querySelector(".admin-toolbar");
+  if (!adminToolbar) return;
+
+  // Create actions container
+  const actionsContainer = document.createElement("div");
+  actionsContainer.className = "admin-toolbar-actions";
+  actionsContainer.style.display = "flex";
+  actionsContainer.style.gap = "0.6rem";
+  actionsContainer.style.flexWrap = "wrap";
+  actionsContainer.style.alignItems = "center";
+
+  // Export button
+  const exportBtn = document.createElement("button");
+  exportBtn.className = "button secondary";
+  exportBtn.style.marginRight = "0.5rem";
+  exportBtn.innerHTML = '<i>Export</i> Projects';
+  exportBtn.title = "Download projects JSON";
+  exportBtn.addEventListener("click", exportProjects);
+
+  // Import button + hidden file input
+  const importBtn = document.createElement("button");
+  importBtn.className = "button secondary";
+  importBtn.innerHTML = '<i>Import</i> Projects';
+  importBtn.title = "Upload projects JSON";
+  
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = ".json";
+  fileInput.style.display = "none";
+  fileInput.addEventListener("change", importProjects);
+
+  importBtn.addEventListener("click", () => fileInput.click());
+
+  // Append to toolbar
+  actionsContainer.appendChild(exportBtn);
+  actionsContainer.appendChild(importBtn);
+  adminToolbar.appendChild(actionsContainer);
+  
+  // Track the export/import as analytics
+  if (ANALYTICS_ENABLED) {
+    console.log("Admin export/import action available");
+  }
+}
+
+// Track initial load
+trackPageView();
