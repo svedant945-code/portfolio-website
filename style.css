@@ -587,6 +587,29 @@ body.dark .site-header {
   .nav {
     flex-wrap: wrap;
     padding: 0.7rem 0;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 0.5rem;
+  }
+
+  .nav-actions .secondary-link,
+  .nav-actions .admin-button:not(.secondary-link) {
+    min-height: 42px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .icon-button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
   }
 
   .nav-links {
